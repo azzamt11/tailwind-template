@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tailwind CSS Class Demonstration</title>
+    <!-- Use Inter font for a modern look -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap">
+    <!-- Include the Tailwind CSS JIT compiler from CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Include Axios for making API requests -->
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <style>
+      body {
+        font-family: 'Inter', sans-serif;
+      }
+    </style>
+</head>
+<body class="bg-gray-100 text-gray-800 p-8">
+
+    <!-- Main container for the app -->
+    <div class="max-w-6xl mx-auto">
+        <!-- Main Heading with various text styling classes -->
+        <h1 class="text-4xl md:text-5xl font-extrabold text-center text-indigo-700 mb-12 tracking-tight">
+            Tailwind CSS Class Demo
+        </h1>
+
+        <!-- A grid to showcase different components and classes -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+
+            <!-- Card 1: Typography and Colors -->
+            <div class="bg-white p-6 rounded-xl shadow-lg transform transition-transform duration-300 hover:scale-105">
+                <h2 class="text-2xl font-bold mb-2">Typography & Colors</h2>
+                <p class="text-lg leading-relaxed mb-4">
+                    This text uses <span class="font-semibold text-indigo-600">bold</span> and <span class="italic text-gray-500">italic</span> styles.
+                </p>
+                <div class="flex space-x-2">
+                    <span class="bg-red-500 text-white text-xs font-bold px-3 py-1 rounded-full">Red</span>
+                    <span class="bg-green-500 text-white text-xs font-bold px-3 py-1 rounded-full">Green</span>
+                    <span class="bg-blue-500 text-white text-xs font-bold px-3 py-1 rounded-full">Blue</span>
+                </div>
+            </div>
+
+            <!-- Card 2: Flexbox and Spacing -->
+            <div class="bg-white p-6 rounded-xl shadow-lg transform transition-transform duration-300 hover:scale-105">
+                <h2 class="text-2xl font-bold mb-2">Flexbox & Spacing</h2>
+                <div class="flex flex-col items-center justify-center space-y-4">
+                    <!-- A button with padding, margin, and hover effects -->
+                    <button id="flex-button" class="bg-purple-500 text-white font-bold py-3 px-6 rounded-full shadow-md hover:bg-purple-600 transition-colors">
+                        Click Me!
+                    </button>
+                    <div class="flex justify-between w-full">
+                        <div class="bg-yellow-300 p-4 rounded-md">Item A</div>
+                        <div class="bg-yellow-300 p-4 rounded-md">Item B</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 3: Shadows, Borders, and Gradients -->
+            <div class="bg-white p-6 rounded-xl shadow-lg transform transition-transform duration-300 hover:scale-105">
+                <h2 class="text-2xl font-bold mb-2">Shadows & Borders</h2>
+                <div class="space-y-4">
+                    <div class="p-4 bg-gradient-to-r from-teal-400 to-blue-500 text-white rounded-md">
+                        Gradient Background
+                    </div>
+                    <div class="p-4 border-2 border-dashed border-gray-400 rounded-md">
+                        Dashed Border
+                    </div>
+                    <div class="p-4 border border-gray-300 rounded-md shadow-xl">
+                        Shadow XXL
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Card 4: Responsive Design with a simple image and text -->
+            <div class="bg-white p-6 rounded-xl shadow-lg transform transition-transform duration-300 hover:scale-105">
+                <h2 class="text-2xl font-bold mb-2">Responsive Classes</h2>
+                <p class="text-base text-gray-600 hidden md:block">
+                    This text is hidden on small screens.
+                </p>
+                <img src="https://placehold.co/400x200/4F46E5/FFFFFF?text=Responsive+Image" 
+                     onerror="this.src='https://placehold.co/400x200/4F46E5/FFFFFF?text=Responsive+Image'" 
+                     alt="A placeholder for a responsive image" class="w-full h-auto rounded-lg mt-4">
+            </div>
+
+            <!-- Card 5: Interactive States with JavaScript -->
+            <div class="bg-white p-6 rounded-xl shadow-lg transform transition-transform duration-300 hover:scale-105">
+                <h2 class="text-2xl font-bold mb-2">Interactive States</h2>
+                <p class="text-lg mb-4">
+                    Click the button below to toggle its color.
+                </p>
+                <button id="toggle-button" class="bg-cyan-500 text-white font-bold py-2 px-4 rounded-full transition-colors duration-200">
+                    Toggle Color
+                </button>
+            </div>
+
+            <!-- Card 6: Heading Tags Demonstration -->
+            <div class="bg-white p-6 rounded-xl shadow-lg transform transition-transform duration-300 hover:scale-105">
+                <h2 class="text-2xl font-bold mb-4">Heading Tags (h1-h6)</h2>
+                <div class="space-y-2">
+                    <h1 class="text-3xl font-extrabold text-blue-800">Heading 1</h1>
+                    <h2 class="text-2xl font-bold text-teal-600">Heading 2</h2>
+                    <h3 class="text-xl font-semibold text-purple-600">Heading 3</h3>
+                    <h4 class="text-lg font-medium text-pink-600">Heading 4</h4>
+                    <h5 class="text-base font-normal text-gray-700">Heading 5</h5>
+                    <h6 class="text-sm font-light text-gray-500">Heading 6</h6>
+                </div>
+            </div>
+
+            <!-- Card 7: Login Form with Axios Submission -->
+            <div class="bg-white p-6 rounded-xl shadow-lg transform transition-transform duration-300 hover:scale-105">
+                <h2 class="text-2xl font-bold mb-4">Axios Form Submission</h2>
+                <!-- The form element -->
+                <form id="login-form" class="space-y-4">
+                    <div>
+                        <label for="username" class="block text-sm font-medium text-gray-700">Username</label>
+                        <input type="text" id="username" name="username" class="mt-1 block w-full px-3 py-2 bg-gray-50 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500">
+                    </div>
+                    <div>
+                        <label for="password" class="block text-sm font-medium text-gray-700">Password</label>
+                        <input type="password" id="password" name="password" class="mt-1 block w-full px-3 py-2 bg-gray-50 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500">
+                    </div>
+                    <button type="submit" class="w-full flex justify-center py-2 px-4 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-green-600 hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-green-500">
+                        Submit
+                    </button>
+                </form>
+                <!-- Area to display the submission result -->
+                <div id="form-message" class="mt-4 text-center text-sm font-medium"></div>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- JavaScript to demonstrate adding/removing classes dynamically and handling form submission -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Interactive States Card
+            const toggleButton = document.getElementById('toggle-button');
+            let isCyan = true;
+
+            toggleButton.addEventListener('click', () => {
+                // Toggling classes to change the button's color
+                if (isCyan) {
+                    toggleButton.classList.remove('bg-cyan-500', 'hover:bg-cyan-600');
+                    toggleButton.classList.add('bg-rose-500', 'hover:bg-rose-600');
+                } else {
+                    toggleButton.classList.remove('bg-rose-500', 'hover:bg-rose-600');
+                    toggleButton.classList.add('bg-cyan-500', 'hover:bg-cyan-600');
+                }
+                isCyan = !isCyan;
+            });
+
+            // Form Submission Card
+            const loginForm = document.getElementById('login-form');
+            const formMessage = document.getElementById('form-message');
+
+            loginForm.addEventListener('submit', async (event) => {
+                // Prevent the default form submission that reloads the page
+                event.preventDefault();
+
+                // Get values from the input fields
+                const username = document.getElementById('username').value;
+                const password = document.getElementById('password').value;
+
+                // Create a data object to send
+                const data = { username, password };
+
+                // Display a loading message
+                formMessage.textContent = 'Submitting...';
+                formMessage.classList.remove('text-red-600', 'text-green-600');
+                formMessage.classList.add('text-gray-500');
+
+                try {
+                    // Use Axios to make a POST request to a mock API endpoint
+                    // We use httpbin.org/post which simply returns the data sent to it.
+                    const response = await axios.post('https://httpbin.org/post', data);
+
+                    // Display a success message and log the response
+                    formMessage.textContent = `Success! Data sent: ${JSON.stringify(response.data.json)}`;
+                    formMessage.classList.remove('text-gray-500', 'text-red-600');
+                    formMessage.classList.add('text-green-600');
+
+                    console.log('API Response:', response.data);
+                } catch (error) {
+                    // Display an error message if the request fails
+                    formMessage.textContent = 'Error: Failed to submit form.';
+                    formMessage.classList.remove('text-gray-500', 'text-green-600');
+                    formMessage.classList.add('text-red-600');
+                    
+                    console.error('API Error:', error);
+                }
+            });
+        });
+    </script>
+</body>
+</html>
